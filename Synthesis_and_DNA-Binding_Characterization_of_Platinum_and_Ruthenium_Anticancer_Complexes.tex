@@ -1,0 +1,713 @@
+% !TEX program = pdflatex
+\documentclass[11pt,letterpaper]{article}
+
+% --------------------------------------------------------------------------
+% Engine & Typography Configuration (11pt NewTX / Times Serif + Microtype)
+% Compatible with pdflatex, xelatex, and lualatex
+% --------------------------------------------------------------------------
+\usepackage{iftex}
+\usepackage{amsmath}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp}
+  \usepackage{newtxtext,newtxmath}
+  \usepackage[protrusion=true,expansion=true]{microtype}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+  \usepackage[protrusion=true]{microtype}
+\fi
+
+% --------------------------------------------------------------------------
+% Page Layout & Margins (US Letter, 1-inch margins)
+% --------------------------------------------------------------------------
+\usepackage[
+  letterpaper,
+  top=1in,
+  bottom=1in,
+  left=1in,
+  right=1in,
+  headheight=22.5pt,
+  headsep=0.25in,
+  footskip=0.42in
+]{geometry}
+
+% --------------------------------------------------------------------------
+% Line Spacing & Paragraph Formatting (Academic Technical Report)
+% --------------------------------------------------------------------------
+\usepackage{setspace}
+\setstretch{1.15}
+\usepackage{indentfirst}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\emergencystretch}{1.5em}
+
+% --------------------------------------------------------------------------
+% Colors, Figures, Tables, Lists, and Hyperlinks
+% --------------------------------------------------------------------------
+\usepackage[table]{xcolor}
+\definecolor{accentnavy}{HTML}{1B365D}
+\definecolor{rulegray}{HTML}{CBD5E1}
+\definecolor{rowtint}{HTML}{F8FAFC}
+\definecolor{linkblue}{HTML}{0F4C81}
+
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{placeins}
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.82}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\usepackage{caption}
+\captionsetup{
+  labelfont={bf,color=accentnavy},
+  textfont=normalfont,
+  labelsep=period,
+  font={small,stretch=1.1},
+  skip=6pt
+}
+\captionsetup[figure]{
+  position=bottom,
+  justification=centering,
+  singlelinecheck=true
+}
+\captionsetup[table]{
+  position=top,
+  justification=centering,
+  singlelinecheck=true
+}
+
+\newcommand{\fignote}[1]{%
+  \par\vspace{4pt}%
+  {\footnotesize\setstretch{1.08}\parbox{0.96\textwidth}{\noindent\textit{Note.} #1}\par}%
+}
+
+\usepackage{enumitem}
+\setlist[itemize]{
+  leftmargin=2em,
+  label=\textbullet,
+  topsep=3pt,
+  itemsep=2pt,
+  parsep=0pt
+}
+
+% --------------------------------------------------------------------------
+% Running Headers & Footers
+% --------------------------------------------------------------------------
+\usepackage{fancyhdr}
+
+\fancypagestyle{frontmatter}{%
+  \fancyhf{}
+  \fancyfoot[C]{\small\textcolor{black!70}{\thepage}}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\fancypagestyle{mainmatter}{%
+  \fancyhf{}
+  \fancyhead[L]{\small\itshape\textcolor{black!70}{Platinum(II) and Ruthenium(II) Mono-Arene Anticancer Complexes}}
+  \fancyhead[R]{\small\textcolor{black!75}{\thepage}}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+}
+
+% --------------------------------------------------------------------------
+% Numbered Section Headings & Table of Contents
+% --------------------------------------------------------------------------
+\usepackage[nobottomtitles*]{titlesec}
+\renewcommand{\bottomtitlespace}{0.12\textheight}
+\usepackage{tocloft}
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{accentnavy}}
+  {\thesection}{0.65em}{}[\nopagebreak\vspace{2pt}{\color{rulegray}\titlerule[0.5pt]}\nopagebreak]
+\titlespacing*{\section}{0pt}{18pt plus 4pt minus 2pt}{8pt plus 2pt}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{accentnavy!90!black}}
+  {\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{13pt plus 3pt minus 2pt}{4pt plus 1pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries\itshape\color{black!85}}
+  {\thesubsubsection}{0.6em}{}
+\titlespacing*{\subsubsection}{0pt}{10pt plus 2pt minus 1pt}{3pt plus 1pt}
+
+% Table of Contents styling
+\renewcommand{\contentsname}{Table of Contents}
+\renewcommand{\cfttoctitlefont}{\normalfont\large\bfseries\color{accentnavy}}
+\renewcommand{\cftaftertoctitle}{\par\nopagebreak\vspace{2pt}{\color{rulegray}\hrule height 0.5pt}}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{6pt}
+\renewcommand{\cftsecfont}{\normalfont\bfseries\small}
+\renewcommand{\cftsecpagefont}{\normalfont\bfseries\small}
+\renewcommand{\cftsubsecfont}{\normalfont\small}
+\renewcommand{\cftsubsecpagefont}{\normalfont\small}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{2.5pt}
+\setlength{\cftbeforesubsecskip}{0.5pt}
+
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=accentnavy,
+  citecolor=accentnavy,
+  urlcolor=linkblue,
+  pdfusetitle
+]{hyperref}
+\urlstyle{same}
+
+% Breakable inline coordination complex macros
+\newcommand{\rucympf}{[\ensuremath{\mathrm{Ru}(\eta^6}\text{-}\allowbreak\textit{p}\text{-}\allowbreak cymene\ensuremath{)\mathrm{Cl(en)}}]\ensuremath{\mathrm{PF_6}}}
+\newcommand{\rucymcat}{[\ensuremath{\mathrm{Ru}(\eta^6}\text{-}\allowbreak\textit{p}\text{-}\allowbreak cymene\ensuremath{)\mathrm{Cl(en)}}]\ensuremath{^+}}
+\newcommand{\rudimer}{[\ensuremath{(\eta^6\text{-}}\textit{p}-cymene\ensuremath{)\mathrm{RuCl_2}}]\ensuremath{_2}}
+
+% Helper environment for hanging-indent APA references
+\newenvironment{apareferences}{%
+  \par\begingroup
+  \small\setstretch{1.12}\raggedright%
+  \setlength{\parindent}{0pt}%
+  \setlength{\parskip}{5pt plus 1pt}%
+  \everypar{\hangindent=1.8em\hangafter=1}%
+}{%
+  \par\endgroup
+}
+
+\title{Synthesis, Spectroscopic Characterization, and Plasmid DNA-Unwinding Activity of Cisplatin and a Half-Sandwich Ruthenium(II) Mono-Arene Anticancer Complex}
+\author{Jared W. Fleischer}
+\date{June 10, 2020}
+
+\begin{document}
+
+% ==========================================================================
+% FRONT MATTER: TITLE PAGE
+% ==========================================================================
+\pagenumbering{roman}
+\begin{titlepage}
+  \vspace*{0.4in}
+  \begin{center}
+    {\footnotesize\bfseries\scshape\textcolor{accentnavy}{Inorganic Chemistry Laboratory Technical Report}\par}
+    \vspace{0.18in}
+    {\color{accentnavy}\rule{\textwidth}{1.2pt}\par}
+    \vspace{0.28in}
+
+    {\LARGE\bfseries\color{accentnavy} Synthesis, Spectroscopic Characterization,\\and Plasmid DNA-Unwinding Activity of\\Cisplatin and a Half-Sandwich Ruthenium(II)\\Mono-Arene Anticancer Complex\par}
+
+    \vspace{0.26in}
+    {\color{rulegray}\rule{0.45\textwidth}{0.6pt}\par}
+    \vspace{0.28in}
+
+    {\large\bfseries Jared W. Fleischer\par}
+    \vspace{0.12in}
+    {\normalsize
+      Kettering University Department of Chemical Engineering\\[0.14in]
+      June 10, 2020\par}
+  \end{center}
+
+  \vfill
+
+  \noindent{\color{rulegray}\rule{\textwidth}{0.5pt}}\par
+  \vspace{0.12in}
+  \noindent{\normalsize\bfseries\color{accentnavy} Author Note}\par
+  \vspace{0.06in}
+  {\small\setstretch{1.15}\noindent This technical report integrates a two-part experimental investigation conducted in CHEM~438 in the Department of Chemical Engineering and Materials Science at Kettering University. Part~I encompassed the multi-step coordination synthesis and vibrational/nuclear magnetic resonance characterization of \textit{cis}-diamminedichloroplatinum(II) (cisplatin) and the organometallic piano-stool complex \rucympf{}; Part~II evaluated mass-spectrometric speciation and comparative supercoiled plasmid DNA unwinding via agarose gel electrophoresis. Sincere gratitude is extended to Dr. Montserrat Rabago-Smith, Associate Professor of Chemistry at Kettering University, for her guidance and feedback throughout the development of this report. Special recognition is extended to Peter J. Sadler, Viktor Brabec, Olga Nov\'akov\'a, Stephen J. Lippard, and Margaret V. Keck, whose foundational studies on metallodrug synthesis, DNA topology, and organometallic ruthenium pharmacology underpin this work.\par}
+  \vspace*{0.2in}
+\end{titlepage}
+
+% ==========================================================================
+% FRONT MATTER: ABSTRACT & TABLE OF CONTENTS
+% ==========================================================================
+\pagestyle{frontmatter}
+\setcounter{page}{2}
+
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+
+\noindent This report investigates the coordination synthesis, multi-modal spectroscopic verification, and comparative plasmid DNA-unwinding behavior of the benchmark platinum(II) chemotherapeutic \textit{cis}-diammine\-dichloro\-platinum(II) (cisplatin, \textit{cis}-\allowbreak$[\mathrm{Pt(NH_3)_2Cl_2}]$) alongside a next-generation ``half-sandwich'' organometallic ruthenium(II) mono-arene complex, \rucympf{} ($\mathrm{en} = \text{ethylenediamine}$). Cisplatin was prepared from $\mathrm{K_2[PtCl_4]}$ via the stereoselective four-step Dhara sequence exploiting the stronger \textit{trans} effect of $\mathrm{I^-}$ over $\mathrm{Cl^-}$ to isolate \textit{cis}-\allowbreak$[\mathrm{Pt(NH_3)_2I_2}]$, followed by $\mathrm{Ag_2SO_4}$ halide abstraction and $\mathrm{KCl}$ anation. In parallel, \rucympf{} was synthesized under $\mathrm{N_2}$ by bridge cleavage of \rudimer{} with ethylenediamine in anhydrous methanol and counterion metathesis with $\mathrm{NH_4PF_6}$. Mid- and far-infrared (FT-IR) spectroscopy confirmed the $C_{2v}$ stereoisomeric purity of cisplatin over $D_{2h}$ transplatin through two resolved $\nu(\mathrm{N{-}H})$ stretches ($3277.53$ and $3201.62\ \mathrm{cm^{-1}}$), symmetric/asymmetric $\mathrm{NH_3}$ deformations ($1622.88$, $1536.13$, and $1292.59\ \mathrm{cm^{-1}}$), $\nu(\mathrm{Pt{-}N})$ stretching ($510.27/509.79\ \mathrm{cm^{-1}}$), and diagnostic $\nu(\mathrm{Pt{-}Cl})$ stretching ($323.73\ \mathrm{cm^{-1}}$). Characterization of \rucympf{} by mid-IR, $^1\mathrm{H}$ NMR in $\mathrm{DMSO\text{-}d_6}$ (resolving all nine symmetry-predicted proton environments, including diastereotopic chelate $-\mathrm{CH_2}-$ and $-\mathrm{NH_2}$ signals and $\pi$-coordination-shielded aromatic doublets at $\delta\ 5.44$ and $5.60\ \mathrm{ppm}$), and electrospray ionization mass spectrometry (positive-ion $[\mathrm{M - PF_6}]^+$ at $m/z\ 331.4$ and $[\mathrm{M - PF_6 - HCl}]^+$ isotopic cluster at $m/z\ 289.4\text{--}297.3$; negative-ion $\mathrm{PF_6^-}$ singlet at $m/z\ 145.1$) confirmed high chemical and isomeric purity. Comparative $48\ \mathrm{h}$ incubations with closed-circular $7{,}000\ \mathrm{bp}$ supercoiled plasmid DNA across twelve drug-to-base-pair molar ratios ($r_b = 0.00\text{--}0.50$ for Pt; $r_b = 0.00\text{--}2.19$ for Ru) followed by $1\%\ (\mathrm{w/v})$ agarose gel electrophoresis demonstrated progressive removal of negative supercoils ($\tau \rightarrow 0$) for both metallodrugs. Bifunctional cisplatin achieved complete unwinding coalescence at lower loading ($r_b \approx 0.08\text{--}0.20$) than monofunctional \rucymcat{} ($r_b \approx 0.20\text{--}0.30$), whereas higher ruthenium loadings ($r_b > 0.30$) induced positive supercoiling ($\tau > 0$) and restored compact electrophoretic mobility in a characteristic inverted-``V'' profile.
+
+\vspace{6pt}
+\noindent\textbf{\textit{Keywords:}} bioinorganic chemistry, cisplatin, ruthenium(II) mono-arene complexes, Dhara synthesis, \textit{trans} effect, FT-IR spectroscopy, $^1\mathrm{H}$ NMR spectroscopy, ESI-MS, plasmid DNA topology, agarose gel electrophoresis
+
+\clearpage
+{\singlespacing
+\tocloftpagestyle{frontmatter}
+\tableofcontents
+}
+\clearpage
+
+% ==========================================================================
+% MAIN BODY (IMRaD STRUCTURE)
+% ==========================================================================
+\pagestyle{mainmatter}
+\pagenumbering{arabic}
+
+% ==========================================================================
+% 1. INTRODUCTION
+% ==========================================================================
+\section{Introduction}
+
+Square-planar platinum(II) coordination complexes constitute one of the cornerstones of modern clinical oncology (Kelland, 2007; Wheate et al., 2010). Originally synthesized in 1845 by Michele Peyrone and later identified for its potent cell-division-inhibiting activity by Barnett Rosenberg in the 1960s, \textit{cis}-diamminedichloroplatinum(II)---clinically known as cisplatin---became the first approved inorganic anticancer drug (Kelland, 2007). Cisplatin achieves cure rates exceeding $90\%$ in testicular carcinoma and exhibits broad clinical efficacy against ovarian, bladder, head-and-neck, and non-small-cell lung malignancies (Kelland, 2007; Wheate et al., 2010). Inside the bloodstream ($\sim 100\ \mathrm{mM}\ \mathrm{Cl^-}$), neutral cisplatin remains largely intact; upon crossing the cell membrane into the low-chloride cytoplasm ($\sim 4\text{--}20\ \mathrm{mM}\ \mathrm{Cl^-}$), sequential aquation replaces its labile chloride ligands with water, generating cationic aqua species ($\text{cis-}[\mathrm{Pt(NH_3)_2Cl(H_2O)}]^+$ and $\text{cis-}[\mathrm{Pt(NH_3)_2(H_2O)_2}]^{2+}$) that coordinate covalently to purine N7 nitrogen atoms (predominantly intrastrand 1,2-d(GpG) crosslinks), bending and unwinding duplex DNA to trigger apoptosis (Kelland, 2007).
+
+Despite its clinical success, cisplatin therapy is constrained by severe dose-limiting systemic toxicities (nephrotoxicity, neurotoxicity, ototoxicity, and myelosuppression), narrow activity against several common solid tumors, and intrinsic or acquired tumor resistance mediated by reduced cellular uptake, glutathione/metallothionein deactivation, and enhanced nucleotide-excision repair (Kelland, 2007; Wheate et al., 2010). Overcoming platinum cross-resistance has motivated extensive investigation into non-platinum metallodrugs with distinct coordination geometries, redox states, and DNA-recognition modes---most notably organometallic ``half-sandwich'' ruthenium(II) mono-arene complexes pioneered by Sadler and coworkers (Aird et al., 2002; Novakova et al., 2003; Yan et al., 2005).
+
+\subsection{Stereoselective Platinum(II) and Piano-Stool Ruthenium(II) Synthesis}
+
+As illustrated in Figure~\ref{fig:structures}A, biological activity in square-planar $[\mathrm{Pt(NH_3)_2Cl_2}]$ depends strictly on \textit{cis} stereochemistry ($C_{2v}$ point group): whereas cisplatin forms kinked intrastrand crosslinks that evade repair, its centrosymmetric stereoisomer transplatin (\textit{trans}-\allowbreak$[\mathrm{Pt(NH_3)_2Cl_2}]$, $D_{2h}$ point group) is kinetically more labile, rapidly deactivated in vivo, and incapable of forming 1,2-intrastrand purine crosslinks, rendering it clinically inactive (Kelland, 2007).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{anticancer_fig01_complex_structures.pdf}
+  \caption{Molecular Structures of Platinum(II) Stereoisomers and the Half-Sandwich Ruthenium(II) Complex}
+  \label{fig:structures}
+  \fignote{(A)~Comparison of clinically active square-planar cisplatin ($C_{2v}$) and inactive transplatin ($D_{2h}$). (B)~Pseudo-octahedral ``piano-stool'' complex \rucympf{} ($\mathrm{en} = \text{ethylenediamine}$), featuring a hydrophobic $\eta^6$-bound \textit{p}-cymene cap, bidentate H-bonding ethylenediamine ligand, and labile $\mathrm{Ru{-}Cl}$ coordination site.}
+\end{figure}
+
+Direct treatment of tetrachloroplatinate(II) ($\mathrm{[PtCl_4]^{2-}}$) with aqueous ammonia yields mixtures contaminated with transplatin or Magnus's green salt because $\mathrm{Cl^-}$ exerts a stronger kinetic \textit{trans} effect than $\mathrm{NH_3}$ ($\mathrm{I^-} > \mathrm{Br^-} > \mathrm{Cl^-} > \mathrm{NH_3} > \mathrm{H_2O}$), directing the second $\mathrm{NH_3}$ ligand \textit{cis} only imperfectly unless halide lability is amplified (Dhara, 1970). To ensure stereoisomeric purity, the classic four-step Dhara route converts $\mathrm{K_2[PtCl_4]}$ quantitatively into tetraiodoplatinate(II) ($\mathrm{K_2[PtI_4]}$), where the pronounced \textit{trans}-labilizing power of iodide directs incoming $\mathrm{NH_3}$ ligands exclusively \textit{cis} to precipitate bright yellow \textit{cis}-\allowbreak$[\mathrm{Pt(NH_3)_2I_2}]$, followed by stoichiometric $\mathrm{Ag_2SO_4}$ iodide abstraction and chloride anation with excess $\mathrm{KCl}$ (Dhara, 1970):
+% Note: Corrected chemical formula typo in original Week 6 .docx ("cis-[Pt(NH3)2]2", missing iodide ligands)
+% to cis-[Pt(NH3)2I2] across Equations (2) and (3).
+\begin{align}
+  \mathrm{K_2[PtCl_4]} + 4\,\mathrm{KI} &\longrightarrow \mathrm{K_2[PtI_4]} + 4\,\mathrm{KCl}\,, \label{eq:dhara1} \\
+  \mathrm{K_2[PtI_4]} + 2\,\mathrm{NH_3} &\longrightarrow \text{\textit{cis}-}[\mathrm{Pt(NH_3)_2I_2}]\downarrow + 2\,\mathrm{KI}\,, \label{eq:dhara2} \\
+  \text{\textit{cis}-}[\mathrm{Pt(NH_3)_2I_2}] + \mathrm{Ag_2SO_4(aq)} + 2\,\mathrm{H_2O}
+    &\longrightarrow \text{\textit{cis}-}[\mathrm{Pt(NH_3)_2(H_2O)_2}]\mathrm{SO_4(aq)} + 2\,\mathrm{AgI}\downarrow\,, \label{eq:dhara3} \\
+  \text{\textit{cis}-}[\mathrm{Pt(NH_3)_2(H_2O)_2}]^{2+} + 2\,\mathrm{KCl}
+    &\longrightarrow \text{\textit{cis}-}[\mathrm{Pt(NH_3)_2Cl_2}]\downarrow + 2\,\mathrm{K^+} + 2\,\mathrm{H_2O}\,. \label{eq:dhara4}
+\end{align}
+
+By contrast, ``half-sandwich'' ruthenium(II) mono-arene complexes such as \rucympf{} (Figure~\ref{fig:structures}B) adopt a pseudo-octahedral three-legged ``piano-stool'' architecture in which an $\eta^6$-coordinated \textit{p}-cymene ring occupies three facial coordination sites, stabilizing the $\mathrm{Ru(II)}$ ($d^6$ low-spin) oxidation state and imparting amphiphilic lipophilicity for cellular entry, while chelating ethylenediamine ($\mathrm{en}$) occupies two sites and a single labile chloride occupies the remaining site (Aird et al., 2002; Yan et al., 2005). Synthetically, cleaving the chloro-bridged dimer \rudimer{} with two equivalents of ethylenediamine in anhydrous methanol followed by counterion metathesis with ammonium hexafluorophosphate ($\mathrm{NH_4PF_6}$) affords the air-stable hexafluorophosphate salt:
+{\small
+\begin{equation}\label{eq:ru_synth}
+  [(\eta^6\text{-}\mathit{p}\text{-cymene})\mathrm{RuCl_2}]_2 + 2\,\mathrm{H_2NCH_2CH_2NH_2} + 2\,\mathrm{NH_4PF_6}
+  \xrightarrow[\mathrm{N_2},\ \text{r.t.}]{\mathrm{CH_3OH}}
+  2\,[\mathrm{Ru(\eta^6\text{-}\mathit{p}\text{-cymene})Cl(en)}]\mathrm{PF_6} + 2\,\mathrm{NH_4Cl}\,.
+\end{equation}
+}%
+In aqueous media, \rucympf{} dissociates into \rucymcat{} and $\mathrm{PF_6^-} $, and its $\mathrm{Ru{-}Cl}$ bond undergoes controlled aquation/hydrolysis to $[\mathrm{Ru(\eta^6\text{-}\mathit{p}\text{-cymene})(H_2O/OH)(en)}]^{2+/+}$, enabling selective monofunctional coordination to guanine N7 reinforced by stereospecific $-\mathrm{NH_2}\cdots\mathrm{O6(G)}$ hydrogen bonding and hydrophobic arene stacking---retaining full cytotoxicity against cisplatin-resistant ovarian cancer lines (Aird et al., 2002; Novakova et al., 2003; Yan et al., 2005).
+
+\subsection{Plasmid DNA Topology and Electrophoretic Unwinding Principles}
+
+Extrachromosomal bacterial plasmids are covalently closed circular duplex DNA molecules that naturally exist inside cells in a negatively supercoiled state, maintaining a canonical B-DNA duplex pitch of $\sim 10.4\ \mathrm{base\ pairs\ (bp)}$ per helical turn (Garrett \& Grisham, 1999; Scovell, 1986; Sinden, 1987). Provided neither phosphodiester strand is nicked, the topological linking number $\alpha$ of closed-circular DNA remains strictly invariant and equals the sum of duplex helical turns (twist, $\beta$) and superhelical writhe turns ($\tau$, where $\tau < 0$ for right-handed interwound negative supercoils):
+\begin{equation}\label{eq:linking}
+  \alpha = \beta + \tau\,.
+\end{equation}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.33\textwidth]{anticancer_fig02_dna_topology.png}
+  \caption{Topological Interconversion of Covalently Closed Circular Plasmid DNA}
+  \label{fig:dna_topo}
+  \fignote{At constant linking number $\alpha = \beta + \tau$, progressive duplex unwinding ($\Delta\beta < 0$) by covalent metallodrug coordination removes negative supercoils ($\tau < 0 \rightarrow 0$), relaxing compact Form~I DNA into an open hydrodynamic circle, and at high drug loadings over-winds writhe into positively supercoiled DNA ($\tau > 0$) (adapted from Garrett \& Grisham, 1999; Keck, 2000).}
+\end{figure}
+
+When a DNA-unwinding metallodrug such as cisplatin or \rucymcat{} binds covalently to closed-circular plasmid DNA, local untwisting of the double helix decreases $\beta$ ($\Delta\beta < 0$). Because $\alpha$ is conserved in intact covalently closed circles, $\tau$ must become less negative ($\Delta\tau = -\Delta\beta > 0$), progressively removing negative supercoils until the plasmid reaches a fully relaxed circular conformation ($\tau = 0$), and upon further drug binding winds in the opposite sense to generate positively supercoiled DNA ($\tau > 0$), as depicted in Figure~\ref{fig:dna_topo} (Keck, 2000; Keck \& Lippard, 1992). Agarose gel electrophoresis resolves these topoisomers directly because electrophoretic mobility through the porous gel matrix scales inversely with hydrodynamic radius: compact supercoiled DNA (Form~I, $|\tau| \gg 0$) migrates rapidly, whereas fully unwound relaxed circular DNA ($\tau \approx 0$) and nicked open-circular DNA (Form~II) experience high frictional drag and migrate much more slowly (Keck, 2000; Keck \& Lippard, 1992; Novakova et al., 2003).
+
+Complementing vibrational (mid-/far-FT-IR) and nuclear magnetic resonance ($^1\mathrm{H}$ NMR; JoVE Science Education Database, 2020; Sund\'en, n.d.) structural elucidation, electrospray ionization mass spectrometry (ESI-MS) in positive and negative ion modes directly measures the mass-to-charge ratio ($m/z$) and isotopic envelopes of the cationic organometallic complex and its $\mathrm{PF_6^-}$ counteranion in solution. Integrating Parts~I and~II, the objectives of this investigation were (1)~to synthesize cisplatin and \rucympf{}, (2)~to verify their stereoisomeric and chemical purity via mid-/far-FT-IR, $^1\mathrm{H}$ NMR, and positive/negative-mode ESI-MS, and (3)~to compare their plasmid DNA-unwinding potencies across graded drug-to-base-pair ratios ($r_b$) using agarose gel electrophoresis.
+
+\FloatBarrier
+
+% ==========================================================================
+% 2. EXPERIMENTAL METHOD
+% ==========================================================================
+\section{Experimental Method}
+
+\subsection{Materials, Instrumentation, and Chemical Safety}
+
+% Note: Corrected systematic nomenclature typo in original Week 6 .docx ("Potassium tetrachloroplatinate(IV)"
+% -> potassium tetrachloroplatinate(II) for K2PtCl4, CAS 10025-99-7) and corrected ethylenediamine CAS typo
+% ("105-15-3" -> 107-15-3), consolidating Week 6 and Week 7 chemical safety tables in Appendix A.
+Precursors and biochemical reagents comprised potassium tetrachloroplatinate(II) ($\mathrm{K_2[PtCl_4]}$, CAS~10025-99-7), potassium iodide ($\mathrm{KI}$, CAS~7681-11-0), aqueous ammonia ($\mathrm{NH_3}$, $\sim 2\ \mathrm{M}$, CAS~7664-41-7), silver(I) sulfate ($\mathrm{Ag_2SO_4}$, CAS~10294-26-5), potassium chloride ($\mathrm{KCl}$, CAS~7447-40-7), dichloro(\textit{p}-cymene)ruthenium(II) dimer (\rudimer{}, CAS~52462-29-0), ethylenediamine ($\mathrm{C_2H_8N_2}$, CAS~107-15-3), ammonium hexafluorophosphate ($\mathrm{NH_4PF_6}$, CAS~16941-11-0), anhydrous methanol ($\mathrm{CH_3OH}$, CAS~67-56-1), ice-cold ethanol, diethyl ether ($\mathrm{(C_2H_5)_2O}$, CAS~60-29-7), supercoiled circular plasmid DNA ($\sim 7{,}000\ \mathrm{bp}$, CAS~9007-49-2), Tris buffer ($10\ \mathrm{mM}$, pH~8.5, CAS~77-86-1), $1\times$ Tris-acetate-EDTA ($\mathrm{TAE}$) running buffer, molecular-biology-grade agarose (CAS~9012-36-6), $1\times$ Fast Blast\texttrademark\ DNA blue stain, and $\mathrm{DMSO\text{-}d_6}$ / HPLC-MS-grade water and methanol. Consolidated GHS classifications and handling hazards for all chemicals across Parts~I and~II are detailed in Appendix~\ref{app:safety_ac} (Table~\ref{tab:ghs_anticancer}). Because cisplatin is acutely toxic if swallowed (GHS Category~2) and a Category~1B carcinogen/respiratory sensitizer, diethyl ether is an extremely flammable Category~1 liquid, and $\mathrm{NH_4PF_6}$/ethylenediamine are Category~1B skin/eye corrosives, all syntheses, filtrations, and solvent evaporations were performed in a certified fume hood using explosion-proof refrigeration for ether/methanol crystallization.
+
+Apparatus included magnetic stirring hot plates with sand baths, $10\ \mathrm{mL}$ and $25\ \mathrm{mL}$ reaction beakers, a $100\ \mathrm{mL}$ three-neck round-bottom Schlenk-style flask with $\mathrm{N_2}$ purge line, Hirsch and fine-porosity B\"uchner vacuum filtration assemblies, automatic micropipettes and microsyringes, a rotary evaporator with $100\ \mathrm{mL}$ pear-shaped flask, a dark $37\,^\circ\mathrm{C}$ incubator, and a horizontal submarine agarose gel electrophoresis chamber with $50\ \mathrm{V}$ DC power supply. Analytical instruments comprised mid-IR ($4000\text{--}450\ \mathrm{cm^{-1}}$) and far-IR ($600\text{--}100\ \mathrm{cm^{-1}}$) FT-IR spectrometers, a proton nuclear magnetic resonance ($^1\mathrm{H}$ NMR) spectrometer ($\mathrm{DMSO\text{-}d_6}$), and an electrospray ionization mass spectrometer (ESI-MS) operated in positive and negative ion modes.
+
+\subsection{Synthesis of Cisplatin (\texorpdfstring{\textit{cis}-$\mathrm{[Pt(NH_3)_2Cl_2]}$}{cis-[Pt(NH3)2Cl2]})}
+
+\subsubsection{Step 1: Preparation of the Diiodo Intermediate (\texorpdfstring{\textit{cis}-$\mathrm{[Pt(NH_3)_2I_2]}$}{cis-[Pt(NH3)2I2]})}
+
+Potassium tetrachloroplatinate(II) ($125\ \mathrm{mg}$, $0.301\ \mathrm{mmol}$) was placed in a $10\ \mathrm{mL}$ beaker equipped with a magnetic stir bar, dissolved in $200\ \mu\mathrm{L}$ of deionized water via automatic micropipette, and warmed with stirring in a sand bath to $40\,^\circ\mathrm{C}$. A warm aqueous solution of potassium iodide ($300\ \mathrm{mg}$, $1.81\ \mathrm{mmol}$, $6.0\ \mathrm{eq}$ in $500\ \mu\mathrm{L}$ water) was added, converting the red $\mathrm{[PtCl_4]^{2-}}$ solution into dark brown $\mathrm{[PtI_4]^{2-}}$ (Equation~\ref{eq:dhara1}). The mixture was heated with continuous stirring to $70\,^\circ\mathrm{C}$, cooled to ambient temperature, and vacuum-filtered through a Hirsch funnel using minimal drops of water for quantitative transfer. Aqueous ammonia ($\sim 2\ \mathrm{M}$, $400\text{--}500\ \mu\mathrm{L}$, $\sim 0.8\text{--}1.0\ \mathrm{mmol}$) was added dropwise to the stirred filtrate (adding several additional drops if the supernatant remained dark yellow) and allowed to stand for $20\ \mathrm{min}$ to complete precipitation of yellow crystalline \textit{cis}-\allowbreak$[\mathrm{Pt(NH_3)_2I_2}]$ (Equation~\ref{eq:dhara2}; theoretical yield $145.4\ \mathrm{mg}$). The crystals were collected on a Hirsch funnel, washed sequentially with $500\ \mu\mathrm{L}$ of ice-cold ethanol and $1.0\ \mathrm{mL}$ of diethyl ether, air-dried under suction, weighed, and sampled for IR verification.
+
+\subsubsection{Step 2: Halide Abstraction and Chlorination to Cisplatin}
+
+Silver(I) sulfate ($63\ \mathrm{mg}$, $0.202\ \mathrm{mmol}$) was dissolved in $10\ \mathrm{mL}$ of deionized water in a $25\ \mathrm{mL}$ beaker with magnetic stirring, and \textit{cis}-\allowbreak$[\mathrm{Pt(NH_3)_2I_2}]$ ($100\ \mathrm{mg}$, $0.207\ \mathrm{mmol}$; slight $2.5\%$ molar excess over $\mathrm{Ag_2SO_4}$ to prevent $\mathrm{Ag^+}$ carryover) was added in small portions. Heating the suspension on a sand bath at $70\text{--}80\,^\circ\mathrm{C}$ for $10\text{--}12\ \mathrm{min}$ precipitated insoluble $\mathrm{AgI}$, which was removed by vacuum filtration to leave an aqueous filtrate of \textit{cis}-$[\mathrm{Pt(NH_3)_2(H_2O)_2}]\mathrm{SO_4}$ (Equation~\ref{eq:dhara3}). The filtrate was concentrated by evaporation to $2.0\ \mathrm{mL}$, treated with excess solid potassium chloride ($330\ \mathrm{mg}$, $4.43\ \mathrm{mmol}$), and heated at $70\text{--}80\,^\circ\mathrm{C}$ for $2\text{--}3\ \mathrm{min}$ until bright yellow crystals of \textit{cis}-\allowbreak$[\mathrm{Pt(NH_3)_2Cl_2}]$ nucleated, followed by $5\text{--}8\ \mathrm{min}$ of continued heating (Equation~\ref{eq:dhara4}; theoretical yield $60.6\ \mathrm{mg}$ based on limiting $\mathrm{Ag_2SO_4}$). After chilling to $0\,^\circ\mathrm{C}$ in an ice--water bath to maximize crystallization, cisplatin was isolated on a Hirsch funnel, washed with $500\ \mu\mathrm{L}$ of ice-cold ethanol and $1.0\ \mathrm{mL}$ of diethyl ether, dried under air suction, and analyzed by mid- and far-FT-IR spectroscopy.
+
+\subsection{Synthesis and Spectroscopic/MS Analysis of \texorpdfstring{$\mathrm{[Ru(\eta^6\text{-}\mathit{p}\text{-cymene})Cl(en)]PF_6}$}{[Ru(eta6-p-cymene)Cl(en)]PF6}}
+
+In a $100\ \mathrm{mL}$ three-neck round-bottom flask, \rudimer{} ($0.26\ \mathrm{g}$, $0.425\ \mathrm{mmol}$ dimer; $0.849\ \mathrm{mmol}\ \mathrm{Ru}$) was suspended in $40\ \mathrm{mL}$ of anhydrous methanol and purged with dry $\mathrm{N_2}$ gas for $15\ \mathrm{min}$. Ethylenediamine ($0.08\ \mathrm{g}$, $1.33\ \mathrm{mmol}$) was injected in a single portion via microsyringe, the flask was wrapped in aluminum foil to exclude light, and the reaction mixture was stirred at room temperature for $90\ \mathrm{min}$ under continuous $\mathrm{N_2}$ flow. After filtering through a fine-porosity B\"uchner funnel to remove trace particulates, ammonium hexafluorophosphate ($0.35\ \mathrm{g}$, $2.15\ \mathrm{mmol}$) was dissolved in the filtrate, and the solvent volume was reduced to $\sim 10\ \mathrm{mL}$ on a rotary evaporator (Equation~\ref{eq:ru_synth}; theoretical yield $0.404\ \mathrm{g}$). Overnight storage in an explosion-proof refrigerator crystallized \rucympf{}, which was collected by vacuum filtration, washed with a small portion of diethyl ether, dried, and characterized by mid-FT-IR and $^1\mathrm{H}$ NMR spectroscopy in $\mathrm{DMSO\text{-}d_6}$.
+
+For electrospray ionization mass spectrometry (ESI-MS), a $1.0\ \mathrm{mL}$, $20\ \mathrm{ppm}$ working solution of \rucympf{} was prepared by micropipetting $20\ \mu\mathrm{L}$ of $1{,}000\ \mathrm{ppm}$ stock into a $1.0\ \mathrm{mL}$ glass vial, diluting to $1.0\ \mathrm{mL}$ with $50{:}50\ (\mathrm{v/v})$ ultrapure water / HPLC-MS-grade methanol, passing the solution through a $0.45\ \mu\mathrm{m}$ syringe filter, and recording total ion chromatograms (TIC) and background-subtracted mass spectra in both positive ($\mathrm{ESI^+}$) and negative ($\mathrm{ESI^-}$) modes.
+
+\subsection{Plasmid DNA Incubation and Agarose Gel Electrophoresis Assay}
+
+Forty-eight hours prior to electrophoresis, two sets of twelve microcentrifuge tubes (labeled Lanes~1--12 for cisplatin and Lanes~1--12 for the Ru(II) complex) were charged with $1.5\ \mu\mathrm{g}$ of supercoiled $7{,}000\ \mathrm{bp}$ circular plasmid DNA ($2.31\ \mathrm{nmol}$ nucleotide base pairs based on an average molar mass of $649\ \mathrm{g/(mol\cdot bp)}$) and $3.3\ \mu\mathrm{L}$ of $10\ \mathrm{mM}$ Tris buffer ($\mathrm{pH}\ 8.5$). Calculated aliquots of $0.10\ \mathrm{mM}$ aqueous \rucympf{} or $0.10\ \mathrm{mM}$ aqueous cisplatin were added to achieve the target formal drug-to-base-pair molar ratios ($r_b = n_{\mathrm{complex}}/n_{\mathrm{bp}}$) listed in Table~\ref{tab:rb_schedule} (see Appendix~\ref{app:dna_calcs} for exact volume calculations), diluted to a final reaction volume of $20.0\ \mu\mathrm{L}$ with double-deionized water, and incubated in the dark at $37\,^\circ\mathrm{C}$ for $48\ \mathrm{h}$ to reach covalent binding equilibrium.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Target Molar Drug-to-Base-Pair Ratios ($r_b$) Across Plasmid DNA Incubation Lanes 1--12}
+  \label{tab:rb_schedule}
+  \renewcommand{\arraystretch}{1.16}
+  \setlength{\tabcolsep}{4.6pt}
+  \footnotesize
+  \begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+    \toprule
+    \textbf{Lane / Tube No.} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} & \textbf{11} & \textbf{12} \\
+    \midrule
+    $r_b(\mathrm{Ru})$ Series & 0.00 & 0.035 & 0.07 & 0.10 & 0.14 & 0.20 & 0.27 & 0.37 & 0.47 & 0.59 & 0.87 & 2.19 \\
+    \rowcolor{rowtint} $r_b(\mathrm{Pt})$ Series & 0.00 & 0.02 & 0.05 & 0.08 & 0.10 & 0.13 & 0.17 & 0.20 & 0.25 & 0.30 & 0.40 & 0.50 \\
+    \bottomrule
+  \end{tabular}
+  \fignote{Each $20.0\ \mu\mathrm{L}$ incubation mixture contained $1.5\ \mu\mathrm{g}$ plasmid DNA ($7{,}000\ \mathrm{bp}$, $2.31\ \mathrm{nmol\ bp}$) in $1.65\ \mathrm{mM}$ final Tris ($\mathrm{pH}\ 8.5$) incubated in the dark at $37\,^\circ\mathrm{C}$ for $48\ \mathrm{h}$. Lane~1 ($r_b = 0.00$) served as the untreated native supercoiled DNA control.}
+\end{table}
+
+% Note: Corrected electrode polarity error in original Week 7 procedure handout ("wells should be close to the anode"):
+% in an electrolytic gel chamber, negatively charged DNA migrates from the negative cathode (-) toward the positive anode (+),
+% so sample wells are positioned adjacent to the negative cathode ("run to red").
+To cast each $1.0\%\ (\mathrm{w/v})$ agarose gel, $0.50\ \mathrm{g}$ of agarose was suspended in $50\ \mathrm{mL}$ of $1\times\ \mathrm{TAE}$ buffer inside a $125\ \mathrm{mL}$ Erlenmeyer flask, dissolved by gentle microwave heating ($15\ \mathrm{s}$ initial pulse followed by $5\ \mathrm{s}$ intervals with gentle swirling to prevent boiling or bubble entrainment), cooled until warm to the touch, and poured into a leveled casting tray fitted with a 12- or 13-well comb. Once solidified, the comb was removed and the gel was submerged beneath $1\times\ \mathrm{TAE}$ running buffer in the electrophoresis chamber with the sample wells oriented at the negative electrode (cathode) so polyanionic DNA migrated toward the positive electrode (anode). Aliquots ($8.0\ \mu\mathrm{L}$) of each incubated DNA sample were mixed with $2.0\ \mu\mathrm{L}$ of loading dye, and $5.0\ \mu\mathrm{L}$ of each mixture was pipetted into its respective well (alongside a molecular-weight DNA ladder in the leftmost reference lane of the Ru(II) gel). The chamber was covered with aluminum foil to prevent photochemical side reactions and run at $50\ \mathrm{V}$ for $\sim 2\ \mathrm{h}$. Gels were stained overnight in $1\times$ Fast Blast\texttrademark\ blue stain, destained overnight in deionized water, and photographed for topological mobility analysis.
+
+\FloatBarrier
+
+% ==========================================================================
+% 3. RESULTS AND DISCUSSION
+% ==========================================================================
+\section{Results and Discussion}
+
+\subsection{Vibrational Spectroscopy and Stereoisomeric Purity of Cisplatin}
+
+Figures~\ref{fig:cis_mir} and~\ref{fig:cis_fir} display the experimental mid-IR ($4000\text{--}450\ \mathrm{cm^{-1}}$) and far-IR ($600\text{--}100\ \mathrm{cm^{-1}}$) transmittance spectra of synthesized cisplatin, with normal-mode symmetry assignments compiled in Table~\ref{tab:cis_ir_table}.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.88\textwidth]{anticancer_fig03_cisplatin_mid_ir.png}
+  \caption{Mid-IR Transmittance Spectrum of Synthesized Cisplatin ($4000\text{--}450\ \mathrm{cm^{-1}}$)}
+  \label{fig:cis_mir}
+  \fignote{Two sharp $\nu(\mathrm{N{-}H})$ stretches ($3277.53$ and $3201.62\ \mathrm{cm^{-1}}$), $\delta_{\mathrm{d}}(\mathrm{NH_3})$ bends ($1622.88$ and $1536.13\ \mathrm{cm^{-1}}$), intense $\delta_{\mathrm{s}}(\mathrm{NH_3})$ symmetric deformation ($1292.59\ \mathrm{cm^{-1}}$), $\rho_{\mathrm{r}}(\mathrm{NH_3})$ rocking ($798.70\ \mathrm{cm^{-1}}$), and $\nu(\mathrm{Pt{-}N})$ stretching ($510.27\ \mathrm{cm^{-1}}$) confirm coordinated ammine ligands in $C_{2v}$ geometry.}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.88\textwidth]{anticancer_fig04_cisplatin_far_ir.png}
+  \caption{Far-IR Transmittance Spectrum of Synthesized Cisplatin ($600\text{--}100\ \mathrm{cm^{-1}}$)}
+  \label{fig:cis_fir}
+  \fignote{Resolves low-frequency heavy-atom skeletal vibrations directly: $\nu(\mathrm{Pt{-}N})$ stretching at $509.79\ \mathrm{cm^{-1}}$, intense diagnostic $\nu(\mathrm{Pt{-}Cl})$ stretching at $323.73\ \mathrm{cm^{-1}}$, and in-plane/lattice $\delta(\mathrm{N{-}Pt{-}N})$ and $\delta(\mathrm{Cl{-}Pt{-}Cl})$ bending modes at $253.77$, $202.15$, $150.26$, and $129.82\ \mathrm{cm^{-1}}$.}
+\end{figure}
+
+Group-theoretical vibrational analysis distinguishes $C_{2v}$ \textit{cis}-\allowbreak$[\mathrm{Pt(NH_3)_2Cl_2}]$ cleanly from $D_{2h}$ \textit{trans}-\allowbreak$[\mathrm{Pt(NH_3)_2Cl_2}]$. In the mid-IR region (Figure~\ref{fig:cis_mir}), coordinated ammine ligands exhibit two well-resolved, hydrogen-bonded $\nu(\mathrm{N{-}H})$ stretching absorptions at $3277.53$ and $3201.62\ \mathrm{cm^{-1}}$ (rather than a three-band envelope arising from isomer contamination or uncoordinated ammonium salts), degenerate asymmetric $\delta_{\mathrm{d}}(\mathrm{NH_3})$ deformation doublets at $1622.88$ and $1536.13\ \mathrm{cm^{-1}}$, an exceptionally sharp, intense symmetric ``umbrella'' deformation $\delta_{\mathrm{s}}(\mathrm{NH_3})$ at $1292.59\ \mathrm{cm^{-1}}$ ($53\%\ T$), and $\rho_{\mathrm{r}}(\mathrm{NH_3})$ rocking at $798.70\ \mathrm{cm^{-1}}$.
+
+Crucially, heavy-atom metal--ligand stretching modes lie below $600\ \mathrm{cm^{-1}}$ and are captured across both the lower limit of the mid-IR scan ($510.27\ \mathrm{cm^{-1}}$) and the dedicated far-IR scan (Figure~\ref{fig:cis_fir}). Under $C_{2v}$ symmetry, both the symmetric ($A_1$) and antisymmetric ($B_1$) $\nu(\mathrm{Pt{-}N})$ and $\nu(\mathrm{Pt{-}Cl})$ stretches are infrared-active, producing the $\nu(\mathrm{Pt{-}N})$ band at $509.79\ \mathrm{cm^{-1}}$ and the strong, characteristic $\nu(\mathrm{Pt{-}Cl})$ absorption centered at $323.73\ \mathrm{cm^{-1}}$ (accompanied by $\delta(\mathrm{N{-}Pt{-}N})$ bending at $253.77$ and $202.15\ \mathrm{cm^{-1}}$), whereas centrosymmetric $D_{2h}$ transplatin exhibits a single higher-frequency $B_{2u}$ $\nu(\mathrm{Pt{-}Cl})$ band near $365\ \mathrm{cm^{-1}}$ and a $\delta_{\mathrm{s}}(\mathrm{NH_3})$ mode shifted near $1275\ \mathrm{cm^{-1}}$. Complete absence of any $365\ \mathrm{cm^{-1}}$ shoulder confirms that the Dhara \textit{trans}-effect sequence yielded stereoisomerically pure cisplatin.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Mid-IR and Far-IR Vibrational Assignments for Synthesized Cisplatin ($C_{2v}$)}
+  \label{tab:cis_ir_table}
+  \renewcommand{\arraystretch}{1.14}
+  \setlength{\tabcolsep}{7pt}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}rrlY@{}}
+    \toprule
+    \textbf{Observed ($\mathrm{cm^{-1}}$)} & \textbf{Spectral Region} & \textbf{Mode} & \textbf{Structural Assignment and Diagnostic Significance} \\
+    \midrule
+    3277.53, 3201.62 & Mid-IR & $\nu_{\mathrm{as}},\,\nu_{\mathrm{s}}(\mathrm{N{-}H})$ & Asymmetric and symmetric $\mathrm{NH_3}$ stretches; clean two-band profile confirms isomer purity. \\
+    \rowcolor{rowtint} 1622.88, 1536.13 & Mid-IR & $\delta_{\mathrm{d}}(\mathrm{NH_3})$ & Degenerate $\mathrm{H{-}N{-}H}$ scissoring / asymmetric ammine bending modes. \\
+    1292.59 & Mid-IR & $\delta_{\mathrm{s}}(\mathrm{NH_3})$ & Sharp symmetric ``umbrella'' deformation of \textit{cis}-coordinated $\mathrm{NH_3}$. \\
+    \rowcolor{rowtint} 798.70 & Mid-IR & $\rho_{\mathrm{r}}(\mathrm{NH_3})$ & Coordinated ammine rocking vibration coupled to $\mathrm{Pt{-}N}$ core. \\
+    510.27 / 509.79 & Mid- / Far-IR & $\nu(\mathrm{Pt{-}N})$ & IR-active $A_1 + B_1$ platinum--ammine stretching ($C_{2v}$ active; IR-silent $A_g$ in $D_{2h}$). \\
+    \rowcolor{rowtint} 323.73 & Far-IR & $\nu(\mathrm{Pt{-}Cl})$ & Strong $A_1 + B_1$ \textit{cis}-$\mathrm{PtCl_2}$ stretch; absence of $365\ \mathrm{cm^{-1}}$ band rules out transplatin. \\
+    253.77, 202.15 & Far-IR & $\delta(\mathrm{N{-}Pt{-}N}),\,\delta(\mathrm{Cl{-}Pt{-}Cl})$ & In-plane skeletal coordination-sphere bending and lattice modes ($150.26$, $129.82\ \mathrm{cm^{-1}}$). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\FloatBarrier
+
+\subsection{FT-IR and \texorpdfstring{$^1\mathrm{H}$}{1H} NMR Elucidation of \texorpdfstring{$\mathrm{[Ru(\eta^6\text{-}\mathit{p}\text{-cymene})Cl(en)]PF_6}$}{[Ru(eta6-p-cymene)Cl(en)]PF6}}
+
+% Note: Corrected swapped sp2/sp3 C-H stretching labels on IR Bands E and F in original Week 6 .docx,
+% noted strong PF6- P-F stretching contribution at Band A (~840 cm^-1), corrected swapped isopropyl methyl (I, 6H d)
+% vs. methine (A, 1H septet) labels in 1H NMR, and corrected shielding terminology (upfield shift from ~7.1 to ~5.5 ppm
+% reflects increased shielding via Ru->arene back-bonding, not deshielding).
+Figures~\ref{fig:ru_mir} and~\ref{fig:ru_nmr} present the mid-IR spectrum (labeled Bands~A--J) and $400\ \mathrm{MHz}$-class $^1\mathrm{H}$ NMR spectrum in $\mathrm{DMSO\text{-}d_6}$ (labeled Signals~A--I) of \rucympf{}, with complete spectroscopic assignments summarized in Table~\ref{tab:ru_spec_table}.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.72\textwidth]{anticancer_fig05_ru_mid_ir.png}
+  \caption{Mid-IR Spectrum of \rucympf{} Showing Diagnostic Bands A--J}
+  \label{fig:ru_mir}
+  \fignote{Bands~G--J ($3330\text{--}3150\ \mathrm{cm^{-1}}$): coordinated ethylenediamine $\nu(\mathrm{N{-}H})$; Band~F ($\sim 3070\ \mathrm{cm^{-1}}$): $\eta^6$-arene $sp^2$ $\nu(\mathrm{{=}C{-}H})$; Band~E ($\sim 2965\ \mathrm{cm^{-1}}$): aliphatic $sp^3$ $\nu(\mathrm{C{-}H})$; Band~D ($\sim 1595\ \mathrm{cm^{-1}}$): $\delta(\mathrm{NH_2})$ scissoring / aromatic $\nu(\mathrm{C{=}C})$; Bands~C and~B ($1470$, $1385\ \mathrm{cm^{-1}}$): aliphatic $\delta(\mathrm{CH_2/CH_3})$ and $\nu(\mathrm{C{-}N})$; Band~A ($\sim 840\ \mathrm{cm^{-1}}$): intense $\nu(\mathrm{P{-}F})$ of $\mathrm{PF_6^-}$ overlapping aromatic out-of-plane $\gamma(\mathrm{C{-}H})$.}
+\end{figure}
+
+In the mid-IR spectrum (Figure~\ref{fig:ru_mir}), bidentate coordination of ethylenediamine produces four sharp $\nu(\mathrm{N{-}H})$ stretching absorptions (Bands~J, I, H, and~G across $3330\text{--}3150\ \mathrm{cm^{-1}}$) arising from non-equivalent $-\mathrm{NH_2}$ protons oriented \textit{syn} versus \textit{anti} to the chloride and arene ligands. Immediately below $3100\ \mathrm{cm^{-1}}$, Band~F ($\sim 3070\ \mathrm{cm^{-1}}$) corresponds to aromatic $sp^2$ $\nu(\mathrm{{=}C{-}H})$ stretching of the $\eta^6$-\textit{p}-cymene ring, while Band~E ($\sim 2965\ \mathrm{cm^{-1}}$) arises from aliphatic $sp^3$ $\nu(\mathrm{C{-}H})$ stretches of the isopropyl, \textit{para}-methyl, and ethylenediamine $-\mathrm{CH_2}-$ groups. In the fingerprint region, Band~D ($\sim 1595\ \mathrm{cm^{-1}}$) reflects $\mathrm{NH_2}$ scissoring coupled with coordinated arene ring $\mathrm{C{=}C}$ stretching, Band~C ($\sim 1470\ \mathrm{cm^{-1}}$) and Band~B ($\sim 1385\ \mathrm{cm^{-1}}$) correspond to $\mathrm{CH_2/CH_3}$ deformations (including the characteristic isopropyl gem-dimethyl doublet) alongside $\mathrm{C{-}N}$ stretching ($1050\text{--}1150\ \mathrm{cm^{-1}}$), and the dominant absorption at Band~A ($\sim 840\ \mathrm{cm^{-1}}$) represents the intense asymmetric $\nu(\mathrm{P{-}F})$ stretch of the octahedral $\mathrm{PF_6^-}$ counterion superimposed on out-of-plane \textit{para}-disubstituted aromatic $\gamma(\mathrm{C{-}H})$ bending.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.90\textwidth]{anticancer_fig06_ru_hnmr.png}
+  \caption{$^1\mathrm{H}$ NMR Spectrum of \rucympf{} in $\mathrm{DMSO\text{-}d_6}$ ($\delta\ 6.5\text{--}1.0\ \mathrm{ppm}$)}
+  \label{fig:ru_nmr}
+  \fignote{Residual solvent signals appear at $\delta\ 2.50\ \mathrm{ppm}$ ($\mathrm{DMSO\text{-}d_5}$) and $\delta\ 3.33\ \mathrm{ppm}$ ($\mathrm{H_2O}$). Nine resolved complex resonances (A--I) confirm $C_s$ mirror-plane symmetry across the piano-stool coordination sphere.}
+\end{figure}
+
+Proton NMR spectroscopy in $\mathrm{DMSO\text{-}d_6}$ (Figure~\ref{fig:ru_nmr}) provides definitive proof of the intact three-legged piano-stool structure in solution. Excluding residual $\mathrm{DMSO\text{-}d_5}$ ($\delta\ 2.50\ \mathrm{ppm}$) and trace $\mathrm{H_2O}$ ($\delta\ 3.33\ \mathrm{ppm}$), exactly nine distinct proton resonances (A--I) are observed, matching the molecular symmetry plane ($C_s$) passing through the \textit{p}-cymene $\mathrm{C1{-}C4}$ axis and the $\mathrm{Ru{-}Cl}$ bond:
+\begin{itemize}
+  \item \textbf{Aliphatic \textit{p}-Cymene Substituents (Signals~I, D, and~A):} Signal~I at $\delta\ 1.21\ \mathrm{ppm}$ (tall doublet, $6\mathrm{H}$) corresponds to the two symmetry-equivalent methyl groups of the isopropyl substituent ($-\mathrm{CH(CH_3)_2}$) coupled to the adjacent methine proton; Signal~D at $\delta\ 2.09\ \mathrm{ppm}$ (sharp singlet, $3\mathrm{H}$) arises from the \textit{para}-methyl group ($-\mathrm{CH_3}$); and Signal~A at $\delta\ 2.82\ \mathrm{ppm}$ (septet/multiplet, $1\mathrm{H}$) represents the isopropyl methine proton ($-\mathrm{CH(CH_3)_2}$) split by its six neighboring methyl protons.
+  \item \textbf{Conformationally Locked Ethylenediamine Chelate Ring (Signals~B, C, H, and~G):} Because bidentate chelation of ethylenediamine to $\mathrm{Ru(II)}$ locks the five-membered $\mathrm{RuN_2C_2}$ ring and differentiates its two faces (one facing the $\mathrm{Cl^-}$ ligand, the other facing the $\eta^6$-arene cap), geminal protons on both carbon and nitrogen become diastereotopic. Consequently, the four ethylene backbone protons split into two distinct $2\mathrm{H}$ multiplets at $\delta\ 2.18$ and $2.32\ \mathrm{ppm}$ (Signals~B and~C), while the four coordinated $-\mathrm{NH_2}$ protons resolve into two widely separated $2\mathrm{H}$ broad signals at $\delta\ 4.18\ \mathrm{ppm}$ (Signal~H, \textit{anti}/upfield) and $\delta\ 6.13\ \mathrm{ppm}$ (Signal~G, \textit{syn}/downfield, deshielded by intramolecular proximity to $\mathrm{Cl^-}$ and $\mathrm{DMSO\text{-}d_6}$ hydrogen bonding).
+  \item \textbf{$\pi$-Coordinated Aromatic Ring Protons (Signals~E and~F):} Symmetrically paired $\mathrm{AA'BB'}$ aromatic protons ortho to the methyl and isopropyl substituents appear as two clean $2\mathrm{H}$ doublets at $\delta\ 5.44\ \mathrm{ppm}$ (Signal~E) and $\delta\ 5.60\ \mathrm{ppm}$ (Signal~F). Relative to uncoordinated \textit{p}-cymene ($\delta \approx 7.1\ \mathrm{ppm}$), $\eta^6$-coordination to $\mathrm{Ru(II)}$ shifts these aromatic resonances $\sim 1.5\ \mathrm{ppm}$ upfield due to enhanced magnetic shielding from metal-to-arene $d\pi \rightarrow \pi^*$ back-donation and altered ring-current anisotropy.
+\end{itemize}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{$^1\mathrm{H}$ NMR Chemical Shift, Multiplicity, and Structural Assignments for \rucympf{}}
+  \label{tab:ru_spec_table}
+  \renewcommand{\arraystretch}{1.14}
+  \setlength{\tabcolsep}{5.5pt}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}crlrY@{}}
+    \toprule
+    \textbf{Label} & \textbf{$\delta$ (ppm)} & \textbf{Mult.} & \textbf{Int.} & \textbf{Proton Environment and Symmetry / Electronic Rationale} \\
+    \midrule
+    I & 1.21 & d & $6\mathrm{H}$ & Isopropyl methyl protons $-\mathrm{CH(\mathbf{CH_3})_2}$, equivalent across $C_s$ mirror plane, coupled to methine~A. \\
+    \rowcolor{rowtint} D & 2.09 & s & $3\mathrm{H}$ & \textit{Para}-methyl substituent $-\mathbf{CH_3}$ on $\eta^6$-\textit{p}-cymene ring (no vicinal $^3J_{\mathrm{HH}}$ coupling). \\
+    B, C & 2.18, 2.32 & m, m & $2\mathrm{H}+2\mathrm{H}$ & Diastereotopic methylene $-\mathbf{CH_2CH_2}-$ protons of non-rotating 5-membered $\mathrm{Ru(en)}$ chelate ring. \\
+    \rowcolor{rowtint} A & 2.82 & sept (m) & $1\mathrm{H}$ & Isopropyl methine proton $-\mathbf{CH}\mathrm{(CH_3)_2}$ coupled to six equivalent methyl protons (Signal~I). \\
+    H & 4.18 & br & $2\mathrm{H}$ & Diastereotopic coordinated amine $-\mathbf{NH}\mathrm{H}$ protons oriented away from the chloride ligand. \\
+    \rowcolor{rowtint} E & 5.44 & d & $2\mathrm{H}$ & $\eta^6$-Arene aromatic $\mathbf{C{-}H}$ protons; shielded $\sim 1.6\ \mathrm{ppm}$ upfield from free arene via $\mathrm{Ru}\ d\pi\rightarrow\pi^*$ bonding. \\
+    F & 5.60 & d & $2\mathrm{H}$ & Complementary $\eta^6$-arene aromatic $\mathbf{C{-}H}$ doublet coupled ortho ($^3J_{\mathrm{HH}} \approx 6\ \mathrm{Hz}$) to Signal~E. \\
+    \rowcolor{rowtint} G & 6.13 & br & $2\mathrm{H}$ & Diastereotopic coordinated amine $-\mathrm{NH}\mathbf{H}$ protons oriented \textit{syn} to $\mathrm{Cl^-}$ / H-bonded to $\mathrm{DMSO\text{-}d_6}$. \\
+    \bottomrule
+  \end{tabularx}
+  \fignote{Recorded in $\mathrm{DMSO\text{-}d_6}$ ($\mathrm{DMSO\text{-}d_5}$ at $\delta\ 2.50\ \mathrm{ppm}$; $\mathrm{H_2O}$ at $\delta\ 3.33\ \mathrm{ppm}$). Abbreviations: s = singlet, d = doublet, sept = septet, m = multiplet, br = broad.}
+\end{table}
+
+\FloatBarrier
+
+\subsection{Electrospray Ionization Mass Spectrometry (ESI-MS) Speciation}
+
+Figures~\ref{fig:esi_pos} and~\ref{fig:esi_neg} display the positive-mode ($\mathrm{ESI^+}$) and negative-mode ($\mathrm{ESI^-}$) total ion chromatograms (TIC) and background-subtracted mass spectra of \rucympf{} in $50{:}50\ \mathrm{H_2O/CH_3OH}$, with quantitative chromatographic and $m/z$ metrics summarized in Table~\ref{tab:esims_summary}.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{anticancer_fig07_ru_esims_pos.pdf}
+  \caption{Positive-Mode Electrospray Ionization Mass Spectrometry ($\mathrm{ESI^+}$) of \rucympf{}}
+  \label{fig:esi_pos}
+  \fignote{(A)~Total ion chromatogram (\texttt{Ru-Cymene\_is1.datx}, RT $= 0.12\ \mathrm{min}$). (B)~Background-subtracted positive-ion mass spectrum resolving the intact chlorinated parent cation \rucymcat{} at $m/z\ 331.4$ alongside the dominant dehydrochlorinated polyisotopic ruthenium cluster ($[\mathrm{Ru(\eta^6\text{-}\mathit{p}\text{-cymene})(en - H)}]^+$, $m/z\ 289.4\text{--}297.3$, base peaks $293.3$ and $295.3$).}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{anticancer_fig08_ru_esims_neg.pdf}
+  \caption{Negative-Mode Electrospray Ionization Mass Spectrometry ($\mathrm{ESI^-}$) of \rucympf{}}
+  \label{fig:esi_neg}
+  \fignote{(A)~Total ion chromatogram (\texttt{Ru-Cymene\_is2.datx}, RT $= 0.12\ \mathrm{min}$). (B)~Background-subtracted negative-ion mass spectrum exhibiting a solitary, clean peak at $m/z\ 145.1$ corresponding exclusively to the $\mathrm{PF_6^-}$ counteranion ($M = 144.96\ \mathrm{g/mol}$).}
+\end{figure}
+
+In positive-ion mode (Figure~\ref{fig:esi_pos}B), ionic dissociation of \rucympf{} ($M = 475.82\ \mathrm{g/mol}$) directly yields the intact chlorinated parent cation \rucymcat{} ($\mathrm{C_{12}H_{22}ClN_2Ru^+}$, calculated monoisotopic $m/z = 331.05$ for $^{102}\mathrm{Ru}/^{35}\mathrm{Cl}$), clearly observed as the multiplet centered at $m/z\ 331.4$. Notably, the hydrolyzed hydroxo adduct $[\mathrm{Ru(\eta^6\text{-}\mathit{p}\text{-cymene})(OH)(en)}]^+$ ($m/z \approx 313.1$) was absent, indicating negligible solvolytic $\mathrm{OH^-}$ substitution during brief sample preparation in neutral $50{:}50\ \mathrm{H_2O/CH_3OH}$. Instead, the base-peak envelope spanning $m/z\ 287.3\text{--}297.3$ (prominent maxima at $m/z\ 295.3$ and $293.3$) reflects facile gas-phase loss of neutral $\mathrm{HCl}$ ($36\ \mathrm{Da}$) from the parent cation during electrospray desolvation to generate the 16-electron/amido-stabilized species $[\mathrm{Ru(\eta^6\text{-}\mathit{p}\text{-cymene})(en - H)}]^+$ ($\mathrm{C_{12}H_{21}N_2Ru^+}$, calculated $m/z = 295.07$ for $^{102}\mathrm{Ru}$, accompanied by natural ruthenium isotopes $^{96}\mathrm{Ru}$ through $^{104}\mathrm{Ru}$ and minor $-\mathrm{H_2}$ dehydrogenation at $m/z\ 293.3$). This facile $\mathrm{Cl^-}$ lability in the gas phase mirrors the labile $\mathrm{Ru{-}Cl}$ dissociation pathway required for intracellular activation.
+
+In negative-ion mode (Figure~\ref{fig:esi_neg}B), the spectrum across $m/z\ 110\text{--}230$ exhibits a single, razor-sharp peak at $m/z\ 145.1$ ($100\%$ peak area), matching the hexafluorophosphate anion $\mathrm{PF_6^-}$ ($144.96\ \mathrm{Da}$) with zero extraneous anionic contaminants (such as $[\mathrm{RuCl_4}]^-$ or $\mathrm{Cl^-}$ adducts), further corroborating the high bulk purity of the isolated salt.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Summary of Positive- and Negative-Mode ESI-MS Chromatographic and Mass Spectral Data}
+  \label{tab:esims_summary}
+  \renewcommand{\arraystretch}{1.15}
+  \setlength{\tabcolsep}{5.5pt}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}lrrrY@{}}
+    \toprule
+    \textbf{Mode} & \textbf{RT (min)} & \textbf{TIC $I_{\max}$ (c/s)} & \textbf{Observed $m/z$} & \textbf{Ion Formula, Calculated Mass, and Fragmentation Assignment} \\
+    \midrule
+    $\mathrm{ESI^+}$ & 0.12 & $1.1 \times 10^{11}$ & 331.4 & \rucymcat{} ($\mathrm{C_{12}H_{22}{}^{35}ClN_2{}^{102}Ru^+}$, calc. $331.05$): intact parent cation $[\mathrm{M - PF_6}]^+$. \\
+    \rowcolor{rowtint} $\mathrm{ESI^+}$ & 0.12 & $1.1 \times 10^{11}$ & 295.3, 293.3 & $[\mathrm{Ru(\eta^6\text{-}\mathit{p}\text{-cymene})(en - H)}]^+$ ($\mathrm{C_{12}H_{21}N_2Ru^+}$, calc. $295.07$ for $^{102}\mathrm{Ru}$; isotope cluster $289.4\text{--}297.3$): in-source $-\mathrm{HCl}$ elimination base peak. \\
+    $\mathrm{ESI^+}$ & --- & --- & (313.1 absent) & $[\mathrm{Ru(\eta^6\text{-}\mathit{p}\text{-cymene})(OH)(en)}]^+$ not detected in fresh $50{:}50\ \mathrm{H_2O/CH_3OH}$ spray. \\
+    \rowcolor{rowtint} $\mathrm{ESI^-}$ & 0.12 & $2.2 \times 10^{10}$ & 145.1 & $\mathrm{PF_6^-}$ (calc. $144.96$): solitary counteranion peak ($100.0\%$ TIC peak area; resolution $1.4$). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\FloatBarrier
+
+\subsection{Comparative Plasmid DNA Unwinding by Agarose Gel Electrophoresis}
+
+% Note: Corrected directional comparison typo in original Week 7 .docx ("wells on the right travelled significantly
+% less distance as compared to those on the right" -> as compared to low-rb controls on the left).
+Figure~\ref{fig:gels} compares the $1.0\%\ (\mathrm{w/v})$ agarose gel electropherograms of $7{,}000\ \mathrm{bp}$ circular plasmid DNA incubated for $48\ \mathrm{h}$ at $37\,^\circ\mathrm{C}$ with increasing molar ratios of cisplatin ($r_b = 0.00\text{--}0.50$, Figure~\ref{fig:gels}A) and \rucympf{} ($r_b = 0.00\text{--}2.19$, Figure~\ref{fig:gels}B).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{anticancer_fig09_gel_electrophoresis.pdf}
+  \caption{Comparative Agarose Gel Electrophoresis of Plasmid DNA Unwinding by Cisplatin and \rucympf{}}
+  \label{fig:gels}
+  \fignote{Electrophoresed at $50\ \mathrm{V}$ for $2\ \mathrm{h}$ in $1.0\%\ (\mathrm{w/v})$ agarose / $1\times\ \mathrm{TAE}$ buffer after $48\ \mathrm{h}$ dark incubation at $37\,^\circ\mathrm{C}$. (A)~Cisplatin Lanes~1--12 ($r_b = 0.00, 0.02, 0.05, 0.08, 0.10, 0.13, 0.17, 0.20, 0.25, 0.30, 0.40, 0.50$): rapid supercoiled Form~I retardation and coalescence with slow-migrating Form~II by $r_b \approx 0.08\text{--}0.20$. (B)~\rucympf{} DNA ladder + Lanes~1--12 ($r_b = 0.00, 0.035, 0.07, 0.10, 0.14, 0.20, 0.27, 0.37, 0.47, 0.59, 0.87, 2.19$): characteristic inverted-``V'' mobility profile reaching maximum relaxation ($\tau \approx 0$) at $r_b \approx 0.20\text{--}0.27$ followed by positive supercoiling ($\tau > 0$) re-compaction at $r_b \ge 0.37$.}
+\end{figure}
+
+In the untreated control lanes (Lane~1, $r_b = 0.00$ in both gels), plasmid DNA separates into two distinct topological populations: an intense, fast-migrating lower band corresponding to compact negatively supercoiled closed-circular DNA (Form~I, $\tau < 0$), and a faint, slower-migrating upper band corresponding to trace nicked open-circular DNA (Form~II, where single-strand nicking relaxes torsional strain). Across the two metallodrug titration series, distinct topological signatures emerge:
+\begin{enumerate}
+  \item \textbf{Cisplatin Unwinding Behavior (Figure~\ref{fig:gels}A):} Even at the lowest cisplatin loadings ($r_b = 0.02\text{--}0.05$, Lanes~2--3), covalent bifunctional coordination unwinds the B-DNA duplex ($\Delta\beta < 0$), reducing $|\tau|$ via Equation~\eqref{eq:linking} and retarding Form~I migration relative to Lane~1. Between $r_b = 0.08$ and $0.20$ (Lanes~4--8), the lower supercoiled Form~I band progressively fades and merges upward into the slower relaxed/Form~II band, indicating virtually complete unwinding of negative supercoils well before the $r_b = 0.50$ upper limit. At higher loadings ($r_b = 0.20\text{--}0.50$, Lanes~8--12), the coalesced band increases slightly in downward mobility once more, driven primarily by continued duplex untwisting beyond the $\tau = 0$ coalescence point into positively supercoiled Form~I$^+$ DNA ($\tau > 0$, compacting hydrodynamic volume; Keck \& Lippard, 1992), potentially accompanied by intrastrand shortening/compaction and minor inter-plasmid dimeric crosslinking across bifunctional $\mathrm{Pt(II)}$ centers (note that cationic $\mathrm{Pt^{2+}}$ binding neutralizes rather than increases anionic DNA phosphate charge, ruling out net negative-charge acceleration).
+  \item \textbf{\rucympf{} Unwinding Behavior (Figure~\ref{fig:gels}B):} Titration with the monofunctional piano-stool $\mathrm{Ru(II)}$ complex produces a textbook inverted-``V'' (chevron) electrophoretic trajectory (Novakova et al., 2003). From $r_b = 0.00$ through $r_b = 0.20\text{--}0.27$ (Lanes~1--7), increasing ruthenium coordination steadily removes negative supercoils ($\tau < 0 \rightarrow 0$), decelerating the Form~I band upward until it reaches minimum mobility (coalescence with relaxed Form~II at the apex of the chevron in Lanes~6--7, $r_b = 0.20\text{--}0.27$). Beyond the coalescence point ($r_b = 0.37 \rightarrow 2.19$, Lanes~8--12), continued monofunctional guanine coordination + arene insertion unwinds $\beta$ further while linking number $\alpha$ remains fixed, winding the closed circle in the opposite sense into increasingly compact positively supercoiled DNA ($\tau > 0$) that migrates progressively farther down the gel.
+  \item \textbf{Comparative Metallodrug Potency:} Comparing coalescence thresholds directly demonstrates that cisplatin unwinds supercoiled plasmid DNA more potently per bound equivalent ($r_{b,\mathrm{coal}}(\mathrm{Pt}) \approx 0.08\text{--}0.20$) than \rucymcat{} ($r_{b,\mathrm{coal}}(\mathrm{Ru}) \approx 0.20\text{--}0.30$). Structurally, bifunctional cisplatin forms rigid 1,2-intrastrand crosslinks that unwind duplex DNA by $\sim 13^\circ$ (and up to $20^\circ+$ for 1,3-adducts) while severely kinking the helix axis ($32^\circ\text{--}35^\circ$), whereas \rucymcat{} binds strictly monofunctionally at N7-guanine accompanied by partial hydrophobic \textit{p}-cymene insertion/stacking (unwinding angle $\sim 7^\circ\text{--}14^\circ$ without bifunctional inter-plasmid aggregation; Novakova et al., 2003). Crucially, this distinct monofunctional lesion geometry explains why ruthenium(II) mono-arene complexes evade platinum-specific DNA-repair recognition and retain strong activity against cisplatin-resistant tumor cells (Aird et al., 2002; Yan et al., 2005).
+\end{enumerate}
+
+% ==========================================================================
+% 4. CONCLUSION
+% ==========================================================================
+\section{Conclusion}
+
+Both square-planar cisplatin (\textit{cis}-\allowbreak$[\mathrm{Pt(NH_3)_2Cl_2}]$) and the half-sandwich organometallic complex \rucympf{} were successfully synthesized, structurally verified across complementary spectroscopic and mass-spectrometric modalities, and evaluated for topological DNA-unwinding activity. Stereoselective preparation of cisplatin via the Dhara $\mathrm{[PtI_4]^{2-}}$ \textit{trans}-effect pathway was confirmed by mid- and far-FT-IR spectroscopy, which resolved the two expected $\nu(\mathrm{N{-}H})$ stretches ($3277.53$, $3201.62\ \mathrm{cm^{-1}}$), $\delta_{\mathrm{s}}(\mathrm{NH_3})$ at $1292.59\ \mathrm{cm^{-1}}$, $\nu(\mathrm{Pt{-}N})$ at $509.79\ \mathrm{cm^{-1}}$, and $C_{2v}$-diagnostic $\nu(\mathrm{Pt{-}Cl})$ at $323.73\ \mathrm{cm^{-1}}$ free of transplatin contamination. Similarly, \rucympf{} exhibited complete concordance across mid-IR, $^1\mathrm{H}$ NMR in $\mathrm{DMSO\text{-}d_6}$ (all nine $C_s$-symmetric proton environments resolved, including diastereotopic $\mathrm{Ru(en)}$ signals and upfield-shielded $\eta^6$-arene doublets at $\delta\ 5.44$ and $5.60\ \mathrm{ppm}$), and ESI-MS ($\mathrm{ESI^+}$ parent $[\mathrm{M - PF_6}]^+$ at $m/z\ 331.4$ and labile $-\mathrm{HCl}$ loss base cluster at $m/z\ 289.4\text{--}297.3$; solitary $\mathrm{ESI^-}$ $\mathrm{PF_6^-}$ peak at $m/z\ 145.1$). Agarose gel electrophoresis of $7{,}000\ \mathrm{bp}$ plasmid DNA demonstrated that bifunctional cisplatin reaches superhelical relaxation coalescence at lower formal drug-to-nucleotide ratio ($r_b \approx 0.08\text{--}0.20$) than monofunctional \rucymcat{} ($r_b \approx 0.20\text{--}0.30$), while the ruthenium complex cleanly drives reversible topological transition from negatively supercoiled ($\tau < 0$) through relaxed ($\tau = 0$) to positively supercoiled ($\tau > 0$) DNA without bifunctional crosslinking side reactions.
+
+\clearpage
+
+% ==========================================================================
+% REFERENCES
+% ==========================================================================
+\section*{References}
+\addcontentsline{toc}{section}{References}
+
+% Note: Merged and deduplicated references across Week 6 and Week 7 .docx files, added Dhara (1970)
+% for the cisplatin synthetic sequence, corrected author surname spellings ("Novalova" -> Novakova; "Vranna" -> Vrana)
+% and Wheate et al. (2010) page span (8113-8127 vs. issue cover 8097), and standardized all entries to APA 7th edition with DOIs.
+\begin{apareferences}
+Aird, R. E., Cummings, J., Ritchie, A. A., Muir, M., Morris, R. E., Chen, H., Sadler, P. J., \& Jodrell, D. I. (2002). In vitro and in vivo activity and cross resistance profiles of novel ruthenium(II) organometallic arene complexes in human ovarian cancer. \textit{British Journal of Cancer}, \textit{86}(10), 1652--1657. \url{https://doi.org/10.1038/sj.bjc.6600290}
+
+Dhara, S. C. (1970). A rapid method for the synthesis of \textit{cis}-\allowbreak$[\mathrm{Pt(NH_3)_2Cl_2}]$. \textit{Indian Journal of Chemistry}, \textit{8}(2), 193--194.
+
+Garrett, R. H., \& Grisham, C. M. (1999). \textit{Biochemistry} (2nd ed., pp.~375--378). Saunders College Publishing.
+
+JoVE Science Education Database. (2020). \textit{Inorganic chemistry: NMR spectroscopy}. JoVE. \url{https://www.jove.com/science-education-library}
+
+Keck, M. V. (2000). DNA topology analysis in the undergraduate biochemistry laboratory. \textit{Journal of Chemical Education}, \textit{77}(11), 1471--1473. \url{https://doi.org/10.1021/ed077p1471}
+
+Keck, M. V., \& Lippard, S. J. (1992). Unwinding of supercoiled DNA by platinum--ethidium and related complexes. \textit{Journal of the American Chemical Society}, \textit{114}(9), 3386--3390. \url{https://doi.org/10.1021/ja00035a033}
+
+Kelland, L. (2007). The resurgence of platinum-based cancer chemotherapy. \textit{Nature Reviews Cancer}, \textit{7}(8), 573--584. \url{https://doi.org/10.1038/nrc2167}
+
+Novakova, O., Chen, H., Vrana, O., Rodger, A., Sadler, P. J., \& Brabec, V. (2003). DNA interactions of monofunctional organometallic ruthenium(II) antitumor complexes in cell-free media. \textit{Biochemistry}, \textit{42}(39), 11544--11554. \url{https://doi.org/10.1021/bi034933u}
+
+Scovell, W. M. (1986). Supercoiled DNA. \textit{Journal of Chemical Education}, \textit{63}(7), 562--565. \url{https://doi.org/10.1021/ed063p562}
+
+Sinden, R. R. (1987). Supercoiled DNA: Biological significance. \textit{Journal of Chemical Education}, \textit{64}(4), 294--301. \url{https://doi.org/10.1021/ed064p294}
+
+Sund\'en, H. (n.d.). \textit{Spectroscopic characterization in organic and inorganic chemistry} [Instructional lecture materials]. Department of Chemistry and Chemical Engineering, Chalmers University of Technology.
+
+Wheate, N. J., Walker, S., Craig, G. E., \& Oun, R. (2010). The status of platinum anticancer drugs in the clinic and in clinical trials. \textit{Dalton Transactions}, \textit{39}(35), 8113--8127. \url{https://doi.org/10.1039/C0DT00292E}
+
+Yan, Y. K., Melchart, M., Habtemariam, A., \& Sadler, P. J. (2005). Organometallic chemistry, biology and medicine: Ruthenium arene anticancer complexes. \textit{Chemical Communications}, 2005(38), 4764--4776. \url{https://doi.org/10.1039/B508531B}
+\end{apareferences}
+
+\clearpage
+
+% ==========================================================================
+% APPENDICES
+% ==========================================================================
+\appendix
+\renewcommand{\thetable}{\Alph{section}\arabic{table}}
+\renewcommand{\theHtable}{\Alph{section}\arabic{table}}
+\renewcommand{\theequation}{\Alph{section}\arabic{equation}}
+\renewcommand{\theHequation}{\Alph{section}\arabic{equation}}
+
+% ==========================================================================
+% APPENDIX A: CONSOLIDATED CHEMICAL SAFETY AND GHS HAZARD REGISTRY
+% ==========================================================================
+\section{Consolidated Chemical Safety and GHS Hazard Registry}\label{app:safety_ac}
+\setcounter{table}{0}
+\setcounter{equation}{0}
+
+Table~\ref{tab:ghs_anticancer} consolidates and deduplicates all synthesis precursors, solvents, metallodrug products, and electrophoresis reagents employed across Parts~I and~II.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Consolidated CAS Numbers, GHS Hazard Categories, and Safety Precautions}
+  \label{tab:ghs_anticancer}
+  \renewcommand{\arraystretch}{1.14}
+  \setlength{\tabcolsep}{4.8pt}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{@{}L{1.48in}lL{1.75in}Y@{}}
+    \toprule
+    \textbf{Chemical} & \textbf{CAS No.} & \textbf{GHS Hazard Categories} & \textbf{Primary Health, Physical, and Environmental Hazards} \\
+    \midrule
+    Potassium Tetrachloroplatinate(II) ($\mathrm{K_2[PtCl_4]}$) & 10025-99-7 & Acute Oral Tox. (Cat.~3); Skin Irrit. (Cat.~2); Eye Damage (Cat.~1); Resp./Skin Sens. (Cat.~1) & Toxic if swallowed; causes irreversible eye damage, skin irritation, and allergic platinosis/asthma sensitization. \\
+    \rowcolor{rowtint} Cisplatin (\textit{cis}-\allowbreak$[\mathrm{Pt(NH_3)_2Cl_2}]$) & 15663-27-1 & Acute Oral Tox. (Cat.~2); Carcinogenicity (Cat.~1B); Resp./Skin Sens. (Cat.~1); Skin/Eye Irrit. (Cat.~2/2A); STOT-SE Resp. (Cat.~3) & Fatal if swallowed; presumed human carcinogen; causes severe allergic respiratory/dermal sensitization and eye/skin irritation. \\
+    Dichloro(\textit{p}-cymene)ruthenium(II) Dimer (\rudimer{}) & 52462-29-0 & Eye Irritation (Cat.~2A) & Causes serious eye irritation; avoid dust/aerosol inhalation and wash skin thoroughly after handling. \\
+    \rowcolor{rowtint} \rucympf{} & ---$^\dagger$ & Eye Irritation (Cat.~2A); Cytotoxic Research Compound & Causes eye irritation; handle as a DNA-binding metallodrug in solution using gloves and fume-hood containment. \\
+    Ethylenediamine ($\mathrm{H_2NCH_2CH_2NH_2}$) & 107-15-3 & Flam. Liq. (Cat.~3); Acute Tox. Oral/Inhal. (Cat.~4), Dermal (Cat.~3); Skin Corr. (Cat.~1B); Eye Dam. (Cat.~1); Sens. (Cat.~1) & Flammable liquid/vapor; toxic in contact with skin; causes severe chemical burns, eye damage, and respiratory sensitization. \\
+    \rowcolor{rowtint} Ammonium Hexafluorophosphate ($\mathrm{NH_4PF_6}$) & 16941-11-0 & Skin Corrosion (Cat.~1B); Serious Eye Damage (Cat.~1) & Causes severe skin burns and eye damage; avoid dust inhalation and contact with strong acids (HF release risk). \\
+    Anhydrous Methanol ($\mathrm{CH_3OH}$) & 67-56-1 & Flam. Liq. (Cat.~2); Acute Tox. Oral/Dermal/Inhal. (Cat.~3); STOT-SE Optic Nerve/CNS (Cat.~1) & Highly flammable liquid/vapor; toxic by ingestion, skin absorption, or inhalation; causes irreversible optic-nerve damage. \\
+    \rowcolor{rowtint} Diethyl Ether ($\mathrm{(C_2H_5)_2O}$) & 60-29-7 & Flam. Liq. (Cat.~1); Acute Oral Tox. (Cat.~4); Eye Irrit. (Cat.~2A); STOT-SE CNS (Cat.~3) & Extremely flammable volatile liquid/vapor (peroxide hazard); causes drowsiness/dizziness; store strictly in explosion-proof refrigerator. \\
+    Ammonia ($\mathrm{NH_3}$, $\sim 2\ \mathrm{M}$ aq.) & 7664-41-7 & Skin Corr. (Cat.~1B); Eye Dam. (Cat.~1); Acute Inhal. Tox. (Cat.~4); Aquatic Acute (Cat.~1) & Corrosive vapor and solution; causes severe skin burns, eye damage, respiratory irritation, and acute aquatic toxicity. \\
+    \rowcolor{rowtint} Silver(I) Sulfate ($\mathrm{Ag_2SO_4}$) & 10294-26-5 & Serious Eye Damage (Cat.~1); Aquatic Acute \& Chronic (Cat.~1) & Causes irreversible eye damage and heavy-metal toxicity; very toxic to aquatic organisms. \\
+    Potassium Iodide ($\mathrm{KI}$) & 7681-11-0 & STOT-RE Oral Thyroid (Cat.~1) & Prolonged or repeated ingestion damages thyroid function; mild skin/eye irritant. \\
+    \rowcolor{rowtint} Tris / $1\times\ \mathrm{TAE}$ Buffer & 77-86-1 & Skin Irrit. (Cat.~2); Eye Irrit. (Cat.~2A); STOT-SE Resp. (Cat.~3) & Concentrated Tris/EDTA buffer components may irritate skin, eyes, and respiratory mucosa. \\
+    Agarose \& Plasmid DNA ($\mathrm{H_2O}$ Stocks) & 9012-36-6 / 9007-49-2 & Low / Non-hazardous$^\ddagger$ & Standard molecular-biology biopolymers; handle hot molten agarose with thermal protection. \\
+    \bottomrule
+  \end{tabularx}
+  \fignote{$\dagger$ Listed under precursor dimer CAS~52462-29-0 in laboratory safety sheets; pure complex CAS is 365441-71-0. $\ddagger$ Note that boric-acid-based TBE buffers carry Reproductive Toxicity (Cat.~1B) warnings, whereas pure agarose in Tris-acetate-EDTA ($\mathrm{TAE}$) is non-teratogenic.}
+\end{table}
+
+\FloatBarrier
+
+% ==========================================================================
+% APPENDIX B: SYNTHESIS STOICHIOMETRY AND DNA INCUBATION CALCULATIONS
+% ==========================================================================
+\section{Supporting Stoichiometric and DNA Incubation Calculations}\label{app:dna_calcs}
+\setcounter{table}{0}
+\setcounter{equation}{0}
+
+\subsection{Theoretical Synthesis Yields (Part I)}
+
+For Cisplatin Step~1, $125\ \mathrm{mg}$ of $\mathrm{K_2[PtCl_4]}$ ($M = 415.09\ \mathrm{g/mol}$) reacts with excess $\mathrm{KI}$ ($300\ \mathrm{mg}$; $1.81\ \mathrm{mmol}$) and aqueous $\mathrm{NH_3}$ ($\sim 1.0\ \mathrm{mmol}$) to produce the yellow intermediate \textit{cis}-\allowbreak$[\mathrm{Pt(NH_3)_2I_2}]$ ($M = 482.95\ \mathrm{g/mol}$):
+{\small
+\begin{equation}\label{eq:app_pt1}
+  m_{\mathrm{theo,PtI_2}} = \left(\frac{125\ \mathrm{mg}}{415.09\ \mathrm{mg/mmol}}\right)\left(482.95\ \mathrm{mg/mmol}\right)
+  = \left(0.3011\ \mathrm{mmol}\right)\left(482.95\ \mathrm{mg/mmol}\right) = 145.4\ \mathrm{mg}\,.
+\end{equation}
+}%
+In Cisplatin Step~2, $63\ \mathrm{mg}$ of $\mathrm{Ag_2SO_4}$ ($M = 311.80\ \mathrm{g/mol}$; $0.2021\ \mathrm{mmol}$) serves as the limiting halide-abstracting agent against $100\ \mathrm{mg}$ ($0.2071\ \mathrm{mmol}$) of \textit{cis}-\allowbreak$[\mathrm{Pt(NH_3)_2I_2}]$, yielding \textit{cis}-\allowbreak$[\mathrm{Pt(NH_3)_2Cl_2}]$ ($M = 300.05\ \mathrm{g/mol}$):
+\begin{equation}\label{eq:app_pt2}
+  m_{\mathrm{theo,cisplatin}} = \left(0.2021\ \mathrm{mmol}\right)\left(300.05\ \mathrm{mg/mmol}\right) = 60.6\ \mathrm{mg}\,.
+\end{equation}
+For the ruthenium(II) mono-arene synthesis, $0.26\ \mathrm{g}$ of \rudimer{} ($M = 612.39\ \mathrm{g/mol}$; $0.4246\ \mathrm{mmol}$ dimer) supplies $0.8491\ \mathrm{mmol}$ of limiting $\mathrm{Ru}$ equivalents against $1.33\ \mathrm{mmol}$ ethylenediamine and $2.15\ \mathrm{mmol}\ \mathrm{NH_4PF_6}$, yielding \rucympf{} ($M = 475.82\ \mathrm{g/mol}$):
+\begin{equation}\label{eq:app_ru}
+  m_{\mathrm{theo,Ru}} = 2\left(\frac{0.26\ \mathrm{g}}{612.39\ \mathrm{g/mol}}\right)\left(475.82\ \mathrm{g/mol}\right)
+  = \left(0.8491\ \mathrm{mmol}\right)\left(0.47582\ \mathrm{g/mmol}\right) = 0.404\ \mathrm{g}\,.
+\end{equation}
+
+\subsection{Plasmid DNA Nucleotide Equivalents and Metallodrug Aliquot Schedule (Part II)}
+
+Each microcentrifuge tube received $m_{\mathrm{DNA}} = 1.5\ \mu\mathrm{g}$ of $7{,}000\ \mathrm{bp}$ plasmid DNA ($M_{\mathrm{bp}} = 649\ \mathrm{g/(mol\cdot bp)}$), corresponding to base-pair molar quantity $n_{\mathrm{bp}}$ and stock metallodrug volume $V_{\mathrm{drug}}$ ($C_{\mathrm{stock}} = 0.10\ \mathrm{mM} = 0.10\ \mathrm{nmol/\mu L}$):
+\begin{equation}\label{eq:app_dna_vol}
+  n_{\mathrm{bp}} = \frac{1.5 \times 10^{-6}\ \mathrm{g}}{649\ \mathrm{g/mol}} = 2.311\ \mathrm{nmol\ bp}\,,
+  \qquad
+  V_{\mathrm{drug}}(\mu\mathrm{L}) = \frac{r_b\,n_{\mathrm{bp}}}{C_{\mathrm{stock}}} = \frac{2.311\,r_b}{0.10} = 23.11\,r_b\,,
+\end{equation}
+as tabulated across Lanes~1--12 in Table~\ref{tab:app_pipetting} (noting that Lane~12 of the Ru series, $r_b = 2.19$, requires $5.06\ \mathrm{nmol}\ \mathrm{Ru}$, achieved via concentrated Ru stock or proportional DNA scaling within the $20.0\ \mu\mathrm{L}$ total incubation volume).
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Calculated Metallodrug Molar Quantities and $0.10\ \mathrm{mM}$ Stock Volumes Across Lanes 1--12}
+  \label{tab:app_pipetting}
+  \renewcommand{\arraystretch}{1.12}
+  \setlength{\tabcolsep}{4.4pt}
+  \scriptsize
+  \begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+    \toprule
+    \textbf{Parameter} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} & \textbf{11} & \textbf{12} \\
+    \midrule
+    $r_b(\mathrm{Pt})$ & 0.00 & 0.02 & 0.05 & 0.08 & 0.10 & 0.13 & 0.17 & 0.20 & 0.25 & 0.30 & 0.40 & 0.50 \\
+    \rowcolor{rowtint} $V_{\mathrm{Pt,0.1mM}}$ ($\mu\mathrm{L}$) & 0.00 & 0.46 & 1.16 & 1.85 & 2.31 & 3.00 & 3.93 & 4.62 & 5.78 & 6.93 & 9.24 & 11.56 \\
+    \midrule
+    $r_b(\mathrm{Ru})$ & 0.00 & 0.035 & 0.07 & 0.10 & 0.14 & 0.20 & 0.27 & 0.37 & 0.47 & 0.59 & 0.87 & 2.19 \\
+    \rowcolor{rowtint} $V_{\mathrm{Ru,0.1mM}}$ ($\mu\mathrm{L}$) & 0.00 & 0.81 & 1.62 & 2.31 & 3.24 & 4.62 & 6.24 & 8.55 & 10.86 & 13.64 & 20.11$^\dagger$ & 50.61$^\dagger$ \\
+    \bottomrule
+  \end{tabular}
+  \fignote{$\dagger$ Each tube also contains $3.3\ \mu\mathrm{L}$ of $10\ \mathrm{mM}$ Tris ($\mathrm{pH}\ 8.5$) plus DNA stock in $20.0\ \mu\mathrm{L}$ total volume; highest $r_b(\mathrm{Ru})$ lanes ($\ge 0.87$) employ concentrated ($1.0\ \mathrm{mM}$) Ru stock ($2.01$ and $5.06\ \mu\mathrm{L}$, respectively) to maintain the $20.0\ \mu\mathrm{L}$ reaction volume.}
+\end{table}
+
+\end{document}
