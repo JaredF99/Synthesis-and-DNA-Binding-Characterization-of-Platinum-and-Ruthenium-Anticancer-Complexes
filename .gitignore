@@ -1,0 +1,11 @@
+# Ignore single-column report files
+*_1col.*
+
+# LaTeX auxiliary build files
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
